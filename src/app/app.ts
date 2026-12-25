@@ -11,5 +11,12 @@ import { Header } from './header/header';
 })
 export class App {
   protected readonly title = signal('myNote');
+  login(){
+    alert('Welcome');
+  }
+  isRed = false;
+  change(){
+    this.isRed = !this.isRed;
+  }
 }
 
