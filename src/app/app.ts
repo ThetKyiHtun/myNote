@@ -18,5 +18,6 @@ export class App {
   change(){
     this.isRed = !this.isRed;
   }
+  loggedIn = false;
 }
 
