@@ -189,12 +189,7 @@
     <div class="left-side">
       <app-header></app-header>
       <app-menu></app-menu>
-      @if (loggedIn){
-        <div>Welcome</div>
-      }
-      <p [class.red]="isRed">Root component</p>
-      <button (click)="login()">Click</button>
-      <button (click)="change()">Change Background Color</button>
+      <p>Root component</p>
     </div>
     <div class="right-side">
       
