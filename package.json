@@ -1,12 +1,40 @@
 {
   "name": "my-note",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Simple notes desktop app",
+  "main": "electron/main.cjs",
+  "desktopName": "MyNote",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "desktop": "npm run build && electron .",
+    "desktop:deb": "npm run build && electron-builder --linux deb",
+    "desktop:appimage": "npm run build && electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "com.mynote.desktop",
+    "productName": "MyNote",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "dist/myNote/browser/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "maintainer": "MyNote <mynote@localhost>",
+      "category": "Utility",
+      "syncDesktopName": true,
+      "icon": "electron/icon.png",
+      "target": [
+        "deb",
+        "AppImage"
+      ]
+    }
   },
   "private": true,
   "packageManager": "npm@10.9.9",
@@ -24,6 +52,8 @@
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
     "typescript": "~6.0.2",
