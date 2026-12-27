@@ -24,7 +24,7 @@
     <ul class="notes">
         @for (note of notes(); track note.id) {
         <li class="note-item">
-            <button type="button" class="note-card" [class.selected]="selectedNoteId() === note.id" (click)="selectNote(note.id)">
+            <button type="button" class="note-card" [class.selected]="selectedNoteId() === note.id" (click)="selectNote(note.id)" (dblclick)="openView(note)">
                 <span class="note-date">{{ (note.updatedAt ?? note.createdAt) | date: 'MMM d, y, h:mm a' }}</span>
                 <span class="note-title">{{ note.title }}</span>
                 <span class="note-content">{{ note.content }}</span>
@@ -35,6 +35,10 @@
                 </button>
                 @if (menuOpenId() === note.id) {
                 <div class="note-menu" role="menu">
+                    <button type="button" role="menuitem" (click)="openView(note)">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+                        Open
+                    </button>
                     <button type="button" role="menuitem" (click)="openShareDialog(note)">
                         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
                         Share
@@ -84,6 +88,28 @@
             @if (shareStatus()) {
             <p class="share-status">{{ shareStatus() }}</p>
             }
+        </div>
+    </div>
+    }
+
+    @if (viewingNote(); as note) {
+    <div class="viewer-overlay" (click)="closeView()">
+        <div class="viewer-dialog" role="dialog" aria-label="Note view" (click)="$event.stopPropagation()">
+            <div class="viewer-topbar">
+                <button type="button" class="viewer-back" aria-label="Close" (click)="closeView()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span class="viewer-top-title">Note</span>
+                <div class="viewer-actions">
+                    <button type="button" class="viewer-action" (click)="openEditForm(note); closeView()">Edit</button>
+                    <button type="button" class="viewer-action" (click)="openShareDialog(note)">Share</button>
+                </div>
+            </div>
+            <div class="viewer-body">
+                <p class="viewer-date">{{ (note.updatedAt ?? note.createdAt) | date: 'MMM d, y, h:mm a' }}</p>
+                <h2 class="viewer-title">{{ note.title }}</h2>
+                <div class="viewer-content">{{ note.content }}</div>
+            </div>
         </div>
     </div>
     }

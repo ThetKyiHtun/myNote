@@ -6,9 +6,9 @@ Simple notes app (Angular) packaged for Linux, Windows, and Android.
 
 Prebuilt packages are available on the [Releases](https://github.com/ThetKyiHtun/myNote/releases/latest) page:
 
-- **Linux:** `MyNote-1.0.0.AppImage`, `my-note_1.0.0_amd64.deb`
-- **Windows:** `MyNote Setup 1.0.0.exe` (installer), `MyNote-1.0.0-win.zip` (portable)
-- **Android:** `MyNote-1.0.0-android-debug.apk`
+- **Linux:** `MyNote-1.0.1.AppImage`, `my-note_1.0.1_amd64.deb`
+- **Windows:** `MyNote Setup 1.0.1.exe` (installer), `MyNote-1.0.1-win.zip` (portable)
+- **Android:** `MyNote-1.0.1-android-debug.apk`
 
 ## Development
 
@@ -26,16 +26,16 @@ npm test         # unit tests (Vitest)
 npm run package:linux
 ```
 Outputs in `release/`:
-- `MyNote-1.0.0.AppImage`
-- `my-note_1.0.0_amd64.deb`
+- `MyNote-1.0.1.AppImage`
+- `my-note_1.0.1_amd64.deb`
 
 ### Windows (Electron)
 ```bash
 npm run package:win
 ```
 Outputs in `release/`:
-- `MyNote Setup 1.0.0.exe` (NSIS installer)
-- `MyNote-1.0.0-win.zip` (portable)
+- `MyNote Setup 1.0.1.exe` (NSIS installer)
+- `MyNote-1.0.1-win.zip` (portable)
 
 ### Android (Capacitor)
 Requires Android SDK + JDK 17/21 (`ANDROID_HOME` and `JAVA_HOME` set, `android/local.properties` with `sdk.dir`).
@@ -47,10 +47,10 @@ Output: `android/app/build/outputs/apk/debug/app-debug.apk`
 
 ## Install
 
-- **Linux (deb, Debian/Ubuntu):** `sudo apt install ./release/my-note_1.0.0_amd64.deb`
-- **Linux (AppImage):** `chmod +x ./release/MyNote-1.0.0.AppImage && ./release/MyNote-1.0.0.AppImage`
-- **Windows (installer):** run `release\MyNote Setup 1.0.0.exe` (SmartScreen: “More info” → “Run anyway”).
-- **Windows (portable):** unzip `release\MyNote-1.0.0-win.zip` and run `MyNote.exe`.
+- **Linux (deb, Debian/Ubuntu):** `sudo apt install ./release/my-note_1.0.1_amd64.deb`
+- **Linux (AppImage):** `chmod +x ./release/MyNote-1.0.1.AppImage && ./release/MyNote-1.0.1.AppImage`
+- **Windows (installer):** run `release\MyNote Setup 1.0.1.exe` (SmartScreen: “More info” → “Run anyway”).
+- **Windows (portable):** unzip `release\MyNote-1.0.1-win.zip` and run `MyNote.exe`.
 - **Android:** copy `app-debug.apk` to the device and open it (allow “Install unknown apps”), or `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Project structure

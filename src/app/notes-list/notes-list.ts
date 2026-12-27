@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, effect, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Note, NOTES } from '../notes';
 
@@ -17,12 +17,17 @@ export class NotesList {
   notes = signal<Note[]>(this.loadNotes());
   selectedNoteId = signal<number | null>(null);
   editingNoteId = signal<number | null>(null);
+  viewingNoteId = signal<number | null>(null);
   isFormOpen = signal(false);
   menuOpenId = signal<number | null>(null);
   shareTarget = signal<Note | null>(null);
   shareStatus = signal('');
   title = '';
   description = '';
+  viewingNote = computed(() => {
+    const id = this.viewingNoteId();
+    return id === null ? null : this.notes().find((note) => note.id === id) ?? null;
+  });
 
   constructor() {
     effect(() => {
@@ -93,6 +98,16 @@ export class NotesList {
     this.editingNoteId.set(null);
   }
 
+  openView(note: Note) {
+    this.menuOpenId.set(null);
+    this.selectedNoteId.set(note.id);
+    this.viewingNoteId.set(note.id);
+  }
+
+  closeView() {
+    this.viewingNoteId.set(null);
+  }
+
   toggleMenu(id: number, event: Event) {
     event.stopPropagation();
     this.menuOpenId.update((current) => (current === id ? null : id));
@@ -153,6 +168,9 @@ export class NotesList {
     }
     if (this.editingNoteId() === id) {
       this.closeForm();
+    }
+    if (this.viewingNoteId() === id) {
+      this.closeView();
     }
   }
 
