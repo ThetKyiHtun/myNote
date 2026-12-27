@@ -2,6 +2,14 @@
 
 Simple notes app (Angular) packaged for Linux, Windows, and Android.
 
+## Download
+
+Prebuilt packages are available on the [Releases](https://github.com/ThetKyiHtun/myNote/releases/latest) page:
+
+- **Linux:** `MyNote-1.0.0.AppImage`, `my-note_1.0.0_amd64.deb`
+- **Windows:** `MyNote Setup 1.0.0.exe` (installer), `MyNote-1.0.0-win.zip` (portable)
+- **Android:** `MyNote-1.0.0-android-debug.apk`
+
 ## Development
 
 ```bash
