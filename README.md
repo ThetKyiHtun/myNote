@@ -1,59 +1,53 @@
 # MyNote
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Simple notes app (Angular) packaged for Linux, Windows, and Android.
 
-## Development server
-
-To start a local development server, run:
+## Development
 
 ```bash
-ng serve
+npm install
+npm start        # dev server at http://localhost:4200
+npm run build    # production build -> dist/myNote/browser
+npm test         # unit tests (Vitest)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Packaging
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### Linux (Electron)
 ```bash
-ng generate component component-name
+npm run package:linux
 ```
+Outputs in `release/`:
+- `MyNote-1.0.0.AppImage`
+- `my-note_1.0.0_amd64.deb`
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
+### Windows (Electron)
 ```bash
-ng generate --help
+npm run package:win
 ```
+Outputs in `release/`:
+- `MyNote Setup 1.0.0.exe` (NSIS installer)
+- `MyNote-1.0.0-win.zip` (portable)
 
-## Building
-
-To build the project run:
-
+### Android (Capacitor)
+Requires Android SDK + JDK 17/21 (`ANDROID_HOME` and `JAVA_HOME` set, `android/local.properties` with `sdk.dir`).
 ```bash
-ng build
+npm run package:android          # build web + cap sync
+cd android && ./gradlew assembleDebug
 ```
+Output: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Install
 
-## Running unit tests
+- **Linux (deb, Debian/Ubuntu):** `sudo apt install ./release/my-note_1.0.0_amd64.deb`
+- **Linux (AppImage):** `chmod +x ./release/MyNote-1.0.0.AppImage && ./release/MyNote-1.0.0.AppImage`
+- **Windows (installer):** run `release\MyNote Setup 1.0.0.exe` (SmartScreen: “More info” → “Run anyway”).
+- **Windows (portable):** unzip `release\MyNote-1.0.0-win.zip` and run `MyNote.exe`.
+- **Android:** copy `app-debug.apk` to the device and open it (allow “Install unknown apps”), or `adb install -r android/app/build/outputs/apk/debug/app-debug.apk`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Project structure
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/` — Angular app source
+- `electron/` — Electron main process (`main.cjs`) and icon
+- `android/` — Capacitor Android project
+- `capacitor.config.ts` — Capacitor config
