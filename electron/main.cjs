@@ -16,7 +16,7 @@ const mimeTypes = {
 };
 
 function startServer() {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const server = http.createServer((req, res) => {
       const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
       let filePath = path.join(distDir, urlPath === '/' ? 'index.html' : urlPath);
@@ -32,7 +32,8 @@ function startServer() {
       });
       fs.createReadStream(filePath).pipe(res);
     });
-    server.listen(0, '127.0.0.1', () => resolve(server));
+    server.on('error', reject);
+    server.listen(32145, '127.0.0.1', () => resolve(server));
   });
 }
 
